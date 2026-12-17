@@ -1,0 +1,119 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Xbox 1708 → 1914</title><link rel="stylesheet" href="style.css"><script src="app.js" defer></script></head><body><header><div class="top"><a class="brand" href="#top">XBOX / GUIDE</a><div class="actions"><a href="uk.html" id="language">🇺🇦 UA</a><button id="theme" aria-label="Toggle theme">◐</button></div></div><div class="progressline"><span id="count" aria-live="polite"></span><strong id="percent">0%</strong></div><div class="track" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="bar"></div></div></header><main id="top"><div class="hero"><span class="eyebrow">FIRMWARE • CALIBRATION</span><h1>Xbox One Controller<br><span>1708 → 1914</span></h1><div class="intro"><p>We are enabling stick calibration because, for some reason<button type="button" class="info-trigger" id="intro-info" aria-label="Why?" aria-expanded="false" aria-controls="intro-popup">i</button>, this feature is missing on the 1708 model.</p><div class="intro-popup" id="intro-popup" hidden><a href="https://support.xbox.com/en-US/help/hardware-network/controller/controller-calibration-tool" target="_blank" rel="noopener noreferrer">https://support.xbox.com/en-US/help/hardware-network/controller/controller-calibration-tool</a> outright lies by claiming that the option is available.</div></div><figure class="hero-result" id="before-after"><img src="screenshots/before-after.jpg" alt="Before and after firmware conversion"><figcaption>Before and after firmware conversion</figcaption><p class="missing hero-placeholder" hidden>Add the screenshot: screenshots/before-after.jpg</p></figure><div id="calibration-shortcut" class="shortcut" hidden><p class="shortcut-hint">If you have already completed all the steps and only need to recalibrate the sticks, return to step 6. There is no need to repeat the firmware conversion.</p><a class="primary" href="#calibration">Jump to calibration ↗</a></div></div><div class="layout"><aside><nav aria-label="Steps"><a href="#rollback" data-nav="rollback">1. Revert the firmware</a><a href="#winusb" data-nav="winusb">2. Install the WinUSB driver</a><a href="#conversion" data-nav="conversion">3. Convert the firmware</a><a href="#accessories" data-nav="accessories">4. Install an older version of Xbox Accessories</a><a href="#test" data-nav="test">5. Test the sticks (optional)</a><a href="#calibration" data-nav="calibration">6. Calibrate the sticks</a><a href="#restore-driver" data-nav="restore-driver">7. Remove the WinUSB driver</a></nav><div class="tools"><label><input type="checkbox" id="collapse" checked> Collapse completed</label><button id="repeat" hidden>Repeat calibration</button><button id="reset">Reset progress</button></div></aside><article><section class="panel downloads"><h2>Downloads & Links</h2><ul>
+<li><a href="https://zadig.akeo.ie/">official Zadig website</a> or <a href="files/zadig-2.9.exe">zadig-2.9.exe</a></li>
+<li><a href="files/xbox-accessories_2411-2411.14001.0.appxbundle">xbox-accessories_2411-2411.14001.0.appxbundle</a> or <a href="https://drive.google.com/drive/folders/1OYuGXa89gJIlrbUQIrF4JB-4tNjA7egV">https://drive.google.com/drive/folders/1OYuGXa89gJIlrbUQIrF4JB-4tNjA7egV</a></li>
+<li><a href="https://driftguard.app/">https://driftguard.app/</a></li>
+</ul>
+</section><section class="panel step" id="rollback"><h2><button class="toggle" aria-expanded="true" aria-controls="body-rollback">1. Revert the firmware<span class="status"></span><span class="chevron">⌄</span></button></h2><div class="fold" id="body-rollback"><div class="inner"><ul>
+<li>Connect the controller to your PC via USB.</li>
+<li>Paste the following command into the Windows File Explorer address bar and press Enter. Alternatively, press <code>Win + R</code>, paste the command, and press Enter.</li>
+</ul>
+<pre><code class="language-text">xboxaccessories://firmwareupdate?legacyDowngrade=true
+</code></pre>
+<ul>
+<li>The Xbox Accessories app will open. Click <strong>Revert firmware</strong>.</li>
+</ul>
+<p><img src="screenshots/1.jpg" alt="Revert firmware" /></p>
+<ul>
+<li>Click <strong>Yes, revert firmware</strong>.</li>
+</ul>
+<p><img src="screenshots/1%2B.jpg" alt="Yes, revert firmware" /></p>
+<ul>
+<li>Wait for the process to complete.</li>
+</ul>
+<p><img src="screenshots/1%2B%2B.jpg" alt="Firmware rollback completed" /></p>
+<label class="check" title="Step completed"><input type="checkbox" data-step="rollback" aria-label="Step completed"><span class="checkmark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></span><span class="check-label" aria-hidden="true">Step completed</span></label></div></div></section><section class="panel step" id="winusb"><h2><button class="toggle" aria-expanded="true" aria-controls="body-winusb">2. Install the WinUSB driver<span class="status"></span><span class="chevron">⌄</span></button></h2><div class="fold" id="body-winusb"><div class="inner"><ul>
+<li>Download and run <code>zadig-2.9.exe</code>.</li>
+<li>Select <strong>Options → List All Devices</strong>.</li>
+</ul>
+<p><img src="screenshots/2-.jpg" alt="List All Devices" /></p>
+<ul>
+<li>With the controller connected via USB, select <strong>Controller</strong> from the list.</li>
+<li>To the right of the arrow, select <strong>WinUSB (v6.1.7600.16385)</strong> and click <strong>Replace Driver</strong>.</li>
+</ul>
+<p><img src="screenshots/2.jpg" alt="Replace Driver" /></p>
+<ul>
+<li>Wait for the process to complete. If Windows asks you to restart, postpone the restart.</li>
+<li>Physically unplug the controller's USB cable and reconnect it to your PC to activate the new driver.</li>
+</ul>
+<blockquote>
+<p><strong>Note</strong>
+The Xbox button on the controller may flash. Make sure Bluetooth is disabled so that the controller does not connect to the PC via Bluetooth.</p>
+</blockquote>
+<label class="check" title="Step completed"><input type="checkbox" data-step="winusb" aria-label="Step completed"><span class="checkmark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></span><span class="check-label" aria-hidden="true">Step completed</span></label></div></div></section><section class="panel step" id="conversion"><h2><button class="toggle" aria-expanded="true" aria-controls="body-conversion">3. Convert the firmware<span class="status"></span><span class="chevron">⌄</span></button></h2><div class="fold" id="body-conversion"><div class="inner"><ul>
+<li>Open <a href="https://driftguard.app/">https://driftguard.app/</a> and select the <strong>XBOX</strong> tab.</li>
+<li>Click <strong>Click here to connect</strong>, select <strong>Controller</strong>, and click <strong>Connect</strong>.</li>
+<li>To reveal the hidden options on the website, press the following buttons simultaneously:</li>
+</ul>
+<p><code>LB</code> + <code>LT</code> + <code>RB</code> + <code>RT</code> + <code>START</code> (right ☰) + <code>Y</code></p>
+<p><img src="screenshots/3.jpg" alt="Hidden options" /></p>
+<ul>
+<li>Go to <strong>Tuning → Firmware → Firmware Conversion</strong> and click the red <strong>Convert</strong> button.</li>
+<li>Click <strong>Next</strong>, then click <strong>Convert</strong> again.</li>
+<li>Wait for the process to complete (1/2).</li>
+<li>Click <strong>Reconnect</strong>, select <strong>Controller</strong> in the browser, and click <strong>Connect</strong>.</li>
+<li>Wait for the process to complete (2/2).</li>
+</ul>
+<label class="check" title="Step completed"><input type="checkbox" data-step="conversion" aria-label="Step completed"><span class="checkmark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></span><span class="check-label" aria-hidden="true">Step completed</span></label></div></div></section><section class="panel step" id="accessories"><h2><button class="toggle" aria-expanded="true" aria-controls="body-accessories">4. Install an older version of Xbox Accessories<span class="status"></span><span class="chevron">⌄</span></button></h2><div class="fold" id="body-accessories"><div class="inner"><ul>
+<li>Download <a href="files/xbox-accessories_2411-2411.14001.0.appxbundle">xbox-accessories_2411-2411.14001.0.appxbundle</a>.</li>
+<li>Open Windows Settings and go to <strong>Apps → Installed apps → Xbox Accessories</strong>.</li>
+<li>Click <strong>… → Advanced options</strong>.</li>
+<li>In the Reset section, click <strong>Reset</strong>, then click <strong>Reset</strong> again to confirm.</li>
+<li>Click <strong>Uninstall</strong>, then click <strong>Uninstall</strong> again to confirm.</li>
+</ul>
+<blockquote>
+<p><strong>Important</strong>
+Disconnect your PC from the internet (Ethernet or Wi-Fi).</p>
+</blockquote>
+<ul>
+<li>Install <code>xbox-accessories_2411-2411.14001.0.appxbundle</code>.</li>
+<li>Open Xbox Accessories. The only option is <strong>Update required → Continue</strong>.</li>
+</ul>
+<p><img src="screenshots/4.jpg" alt="Update required" /></p>
+<p><img src="screenshots/4-.jpg" alt="Xbox Accessories" /></p>
+<ul>
+<li>Wait for the update to complete.</li>
+<li>Once the update is complete, you can reconnect your PC to the internet.</li>
+</ul>
+<label class="check" title="Step completed"><input type="checkbox" data-step="accessories" aria-label="Step completed"><span class="checkmark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></span><span class="check-label" aria-hidden="true">Step completed</span></label></div></div></section><section class="panel step" id="test"><h2><button class="toggle" aria-expanded="true" aria-controls="body-test">5. Test the sticks (optional)<span class="status"></span><span class="chevron">⌄</span></button></h2><div class="fold" id="body-test"><div class="inner"><p>I recommend visiting <a href="https://controllertest.io/stick-drift-test/">https://controllertest.io/stick-drift-test/</a> to check how the sticks behave before calibration.</p>
+<ul>
+<li>Test the sticks.</li>
+<li>Take a screenshot of the results for later comparison.</li>
+</ul>
+<label class="check" title="Step completed"><input type="checkbox" data-step="test" aria-label="Step completed"><span class="checkmark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></span><span class="check-label" aria-hidden="true">Step completed</span></label></div></div></section><section class="panel step" id="calibration"><h2><button class="toggle" aria-expanded="true" aria-controls="body-calibration">6. Calibrate the sticks<span class="status"></span><span class="chevron">⌄</span></button></h2><div class="fold" id="body-calibration"><div class="inner"><p class="repeat-note" hidden>If you need to calibrate the sticks again or something did not work correctly the first time, return to this step. There is no need to repeat the firmware conversion if it was already completed successfully.</p>
+<ul>
+<li>Run <code>zadig-2.9.exe</code> again.</li>
+<li>Select <strong>Options → List All Devices</strong>.</li>
+</ul>
+<p><img src="screenshots/2-.jpg" alt="List All Devices" /></p>
+<ul>
+<li>With the controller connected via USB, select <strong>Controller</strong>.</li>
+<li>To the right of the arrow, select <strong>WinUSB (v6.1.7600.16385)</strong> and click <strong>Replace Driver</strong>.</li>
+</ul>
+<p><img src="screenshots/2.jpg" alt="Replace Driver" /></p>
+<ul>
+<li>Wait for the process to complete. If Windows asks you to restart, postpone the restart.</li>
+<li>Physically unplug the controller's USB cable and reconnect it to your PC.</li>
+<li>Open <a href="https://driftguard.app/">https://driftguard.app/</a> and select the <strong>XBOX</strong> tab.</li>
+<li>Click <strong>Click here to connect → Controller → Connect</strong>.</li>
+<li>Calibrate everything you need.</li>
+</ul>
+<p><img src="screenshots/6.jpg" alt="Calibration" /></p>
+<label class="check" title="Step completed"><input type="checkbox" data-step="calibration" aria-label="Step completed"><span class="checkmark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></span><span class="check-label" aria-hidden="true">Step completed</span></label></div></div></section><section class="panel step" id="restore-driver"><h2><button class="toggle" aria-expanded="true" aria-controls="body-restore-driver">7. Remove the WinUSB driver<span class="status"></span><span class="chevron">⌄</span></button></h2><div class="fold" id="body-restore-driver"><div class="inner"><ul>
+<li><p>Press <code>Win + X</code> and open <strong>Device Manager</strong>.</p>
+</li>
+<li><p>Expand <strong>Universal Serial Bus devices</strong> (USB devices).</p>
+</li>
+<li><p>Right-click <strong>Controller</strong> and select <strong>Uninstall device</strong>. Confirm the removal.</p>
+</li>
+<li><p>Physically unplug the controller and reconnect it to the PC so Windows can install the correct drivers.</p>
+</li>
+</ul>
+<p><img src="screenshots/7.jpg" alt="Device Manager" /></p>
+<label class="check" title="Step completed"><input type="checkbox" data-step="restore-driver" aria-label="Step completed"><span class="checkmark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></span><span class="check-label" aria-hidden="true">Step completed</span></label></div></div></section><section class="panel"><h2>Source</h2><details>
+<summary>🎬 Original YouTube video tutorial (<strong>@Vizr.</strong>)</summary>
+
+<p>I used this video as the basis for my own guide with screenshots.</p>
+<div class="video-frame"><iframe width="560" height="315" data-src="https://www.youtube.com/embed/3zrIqglwqKY?si=_AZ4LFpCKjbuZMiB" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><p><a href="https://www.youtube.com/watch?v=3zrIqglwqKY">Watch the video on YouTube ↗</a></p>
+</details>
+
+</section><section class="panel firmware-note" id="firmware-note"><h2>Firmware recommendation</h2><p>The video author recommends staying on firmware <strong>5.22.16.0</strong> because it works reliably with TMR sensors.</p></section></article></div></main><dialog id="viewer"><button id="close" aria-label="Close">×</button><img alt=""></dialog></body></html>

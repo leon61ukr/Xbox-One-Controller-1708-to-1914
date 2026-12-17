@@ -1,0 +1,119 @@
+<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Xbox 1708 → 1914</title><link rel="stylesheet" href="style.css"><script src="app.js" defer></script></head><body><header><div class="top"><a class="brand" href="#top">XBOX / GUIDE</a><div class="actions"><a href="index.html" id="language">🇬🇧 EN</a><button id="theme" aria-label="Змінити тему">◐</button></div></div><div class="progressline"><span id="count" aria-live="polite"></span><strong id="percent">0%</strong></div><div class="track" role="progressbar" aria-label="Прогрес" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="bar"></div></div></header><main id="top"><div class="hero"><span class="eyebrow">FIRMWARE • CALIBRATION</span><h1>Xbox One Controller<br><span>1708 → 1914</span></h1><div class="intro"><p>Додаємо можливість калібрування стіків, бо вона відсутня для 1708 моделі чомусь<button type="button" class="info-trigger" id="intro-info" aria-label="Чому?" aria-expanded="false" aria-controls="intro-popup">i</button>.</p><div class="intro-popup" id="intro-popup" hidden>На <a href="https://support.xbox.com/en-US/help/hardware-network/controller/controller-calibration-tool" target="_blank" rel="noopener noreferrer">https://support.xbox.com/en-US/help/hardware-network/controller/controller-calibration-tool</a> прямо брешуть, що цей пункт є.</div></div><figure class="hero-result" id="before-after"><img src="screenshots/before-after.jpg" alt="До та після заміни прошивки"><figcaption>До та після заміни прошивки</figcaption><p class="missing hero-placeholder" hidden>Додайте скріншот: screenshots/before-after.jpg</p></figure><div id="calibration-shortcut" class="shortcut" hidden><p class="shortcut-hint">Якщо ви вже пройшли всі етапи й потрібно лише повторно відкалібрувати стіки, поверніться до пункту 6. Повторювати конвертацію прошивки не потрібно.</p><a class="primary" href="#calibration">Перейти до калібрування ↗</a></div></div><div class="layout"><aside><nav aria-label="Етапи"><a href="#rollback" data-nav="rollback">1. Відкат прошивки</a><a href="#winusb" data-nav="winusb">2. Встановлення драйвера WinUSB</a><a href="#conversion" data-nav="conversion">3. Конвертація прошивки</a><a href="#accessories" data-nav="accessories">4. Встановлення старої версії Xbox Accessories</a><a href="#test" data-nav="test">5. Тестування стіків (опційно)</a><a href="#calibration" data-nav="calibration">6. Калібрування стіків</a><a href="#restore-driver" data-nav="restore-driver">7. Видалення драйвера WinUSB</a></nav><div class="tools"><label><input type="checkbox" id="collapse" checked> Згортати виконані</label><button id="repeat" hidden>Повторити калібрування</button><button id="reset">Скинути прогрес</button></div></aside><article><section class="panel downloads"><h2>Файли та посилання</h2><ul>
+<li><a href="https://zadig.akeo.ie/">офіційний сайт Zadig</a> або <a href="files/zadig-2.9.exe">zadig-2.9.exe</a></li>
+<li><a href="files/xbox-accessories_2411-2411.14001.0.appxbundle">xbox-accessories_2411-2411.14001.0.appxbundle</a> або <a href="https://drive.google.com/drive/folders/1OYuGXa89gJIlrbUQIrF4JB-4tNjA7egV">https://drive.google.com/drive/folders/1OYuGXa89gJIlrbUQIrF4JB-4tNjA7egV</a></li>
+<li><a href="https://driftguard.app/">https://driftguard.app/</a></li>
+</ul>
+</section><section class="panel step" id="rollback"><h2><button class="toggle" aria-expanded="true" aria-controls="body-rollback">1. Відкат прошивки<span class="status"></span><span class="chevron">⌄</span></button></h2><div class="fold" id="body-rollback"><div class="inner"><ul>
+<li>Під'єднуємо контролер до ПК через USB.</li>
+<li>Вставляємо наступну команду в адресний рядок Провідника Windows і натискаємо Enter. Або натискаємо <code>Win + R</code>, вставляємо команду та натискаємо Enter.</li>
+</ul>
+<pre><code class="language-text">xboxaccessories://firmwareupdate?legacyDowngrade=true
+</code></pre>
+<ul>
+<li>Відкриється застосунок Xbox Accessories. Натискаємо <strong>Revert firmware</strong>.</li>
+</ul>
+<p><img src="screenshots/1.jpg" alt="Revert firmware" /></p>
+<ul>
+<li>Натискаємо <strong>Yes, revert firmware</strong>.</li>
+</ul>
+<p><img src="screenshots/1%2B.jpg" alt="Yes, revert firmware" /></p>
+<ul>
+<li>Чекаємо завершення процесу.</li>
+</ul>
+<p><img src="screenshots/1%2B%2B.jpg" alt="Завершення відкату" /></p>
+<label class="check" title="Крок виконаний"><input type="checkbox" data-step="rollback" aria-label="Крок виконаний"><span class="checkmark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></span><span class="check-label" aria-hidden="true">Крок виконаний</span></label></div></div></section><section class="panel step" id="winusb"><h2><button class="toggle" aria-expanded="true" aria-controls="body-winusb">2. Встановлення драйвера WinUSB<span class="status"></span><span class="chevron">⌄</span></button></h2><div class="fold" id="body-winusb"><div class="inner"><ul>
+<li>Завантажуємо та запускаємо <code>zadig-2.9.exe</code>.</li>
+<li>Вибираємо <strong>Options → List All Devices</strong>.</li>
+</ul>
+<p><img src="screenshots/2-.jpg" alt="List All Devices" /></p>
+<ul>
+<li>Якщо контролер під'єднаний через USB, вибираємо у списку <strong>Controller</strong>.</li>
+<li>Праворуч від стрілки вибираємо драйвер <strong>WinUSB (v6.1.7600.16385)</strong> і натискаємо <strong>Replace Driver</strong>.</li>
+</ul>
+<p><img src="screenshots/2.jpg" alt="Replace Driver" /></p>
+<ul>
+<li>Чекаємо завершення процесу. Якщо Windows запропонує перезавантаження, відкладаємо його.</li>
+<li>Фізично від'єднуємо кабель від контролера і знову під'єднуємо до ПК, щоб новий драйвер почав діяти.</li>
+</ul>
+<blockquote>
+<p><strong>Примітка</strong>
+Кнопка Xbox на контролері може блимати. Головне, щоб Bluetooth був вимкнений і контролер не під'єднався до ПК через нього.</p>
+</blockquote>
+<label class="check" title="Крок виконаний"><input type="checkbox" data-step="winusb" aria-label="Крок виконаний"><span class="checkmark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></span><span class="check-label" aria-hidden="true">Крок виконаний</span></label></div></div></section><section class="panel step" id="conversion"><h2><button class="toggle" aria-expanded="true" aria-controls="body-conversion">3. Конвертація прошивки<span class="status"></span><span class="chevron">⌄</span></button></h2><div class="fold" id="body-conversion"><div class="inner"><ul>
+<li>Заходимо на <a href="https://driftguard.app/">https://driftguard.app/</a> та вибираємо вкладку <strong>XBOX</strong>.</li>
+<li>Натискаємо <strong>Click here to connect</strong>, вибираємо <strong>Controller → Під'єднатися</strong>.</li>
+<li>Щоб на сайті відобразилися приховані опції, одночасно натискаємо на контролері:</li>
+</ul>
+<p><code>LB</code> + <code>LT</code> + <code>RB</code> + <code>RT</code> + <code>START</code> (права ☰) + <code>Y</code></p>
+<p><img src="screenshots/3.jpg" alt="Приховані опції" /></p>
+<ul>
+<li>Переходимо до <strong>Tuning → Firmware → Firmware Conversion</strong> і натискаємо червону кнопку <strong>Convert</strong>.</li>
+<li>Натискаємо <strong>Next</strong>, а потім знову <strong>Convert</strong>.</li>
+<li>Чекаємо завершення процесу (1/2).</li>
+<li>Натискаємо <strong>Reconnect</strong> і в браузері вибираємо <strong>Controller → Під'єднатися</strong>.</li>
+<li>Чекаємо завершення процесу (2/2).</li>
+</ul>
+<label class="check" title="Крок виконаний"><input type="checkbox" data-step="conversion" aria-label="Крок виконаний"><span class="checkmark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></span><span class="check-label" aria-hidden="true">Крок виконаний</span></label></div></div></section><section class="panel step" id="accessories"><h2><button class="toggle" aria-expanded="true" aria-controls="body-accessories">4. Встановлення старої версії Xbox Accessories<span class="status"></span><span class="chevron">⌄</span></button></h2><div class="fold" id="body-accessories"><div class="inner"><ul>
+<li>Завантажуємо <a href="files/xbox-accessories_2411-2411.14001.0.appxbundle">xbox-accessories_2411-2411.14001.0.appxbundle</a>.</li>
+<li>У налаштуваннях Windows переходимо до <strong>Програми → Інстальовані програми → Xbox Accessories</strong>.</li>
+<li>Натискаємо <strong>… → Додаткові параметри</strong>.</li>
+<li>У розділі «Скинути» натискаємо <strong>Скинути</strong> і ще раз <strong>Скинути</strong>.</li>
+<li>Потім натискаємо <strong>Видалити</strong> і ще раз <strong>Видалити</strong>.</li>
+</ul>
+<blockquote>
+<p><strong>Важливо</strong>
+Відключаємо інтернет на ПК (кабель або Wi-Fi).</p>
+</blockquote>
+<ul>
+<li>Встановлюємо <code>xbox-accessories_2411-2411.14001.0.appxbundle</code>.</li>
+<li>Відкриваємо Xbox Accessories. Єдина опція — <strong>Update required → Continue</strong>.</li>
+</ul>
+<p><img src="screenshots/4.jpg" alt="Update required" /></p>
+<p><img src="screenshots/4-.jpg" alt="Xbox Accessories" /></p>
+<ul>
+<li>Чекаємо завершення процесу оновлення.</li>
+<li>Після завершення можна знову ввімкнути інтернет на ПК.</li>
+</ul>
+<label class="check" title="Крок виконаний"><input type="checkbox" data-step="accessories" aria-label="Крок виконаний"><span class="checkmark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></span><span class="check-label" aria-hidden="true">Крок виконаний</span></label></div></div></section><section class="panel step" id="test"><h2><button class="toggle" aria-expanded="true" aria-controls="body-test">5. Тестування стіків (опційно)<span class="status"></span><span class="chevron">⌄</span></button></h2><div class="fold" id="body-test"><div class="inner"><p>Я б рекомендував зайти на <a href="https://controllertest.io/stick-drift-test/">https://controllertest.io/stick-drift-test/</a> і перевірити, як поводяться стіки до калібрування.</p>
+<ul>
+<li>Тестуємо стіки.</li>
+<li>Робимо скріншот результатів для подальшого порівняння.</li>
+</ul>
+<label class="check" title="Крок виконаний"><input type="checkbox" data-step="test" aria-label="Крок виконаний"><span class="checkmark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></span><span class="check-label" aria-hidden="true">Крок виконаний</span></label></div></div></section><section class="panel step" id="calibration"><h2><button class="toggle" aria-expanded="true" aria-controls="body-calibration">6. Калібрування стіків<span class="status"></span><span class="chevron">⌄</span></button></h2><div class="fold" id="body-calibration"><div class="inner"><p class="repeat-note" hidden>Якщо калібрування знадобиться знову або з першого разу щось спрацювало не так, повертаємося до цього пункту. Повторювати конвертацію прошивки не потрібно, якщо вона вже успішно виконана.</p>
+<ul>
+<li>Знову запускаємо <code>zadig-2.9.exe</code>.</li>
+<li>Вибираємо <strong>Options → List All Devices</strong>.</li>
+</ul>
+<p><img src="screenshots/2-.jpg" alt="List All Devices" /></p>
+<ul>
+<li>Якщо контролер під'єднаний через USB, вибираємо <strong>Controller</strong>.</li>
+<li>Праворуч від стрілки вибираємо <strong>WinUSB (v6.1.7600.16385)</strong> і натискаємо <strong>Replace Driver</strong>.</li>
+</ul>
+<p><img src="screenshots/2.jpg" alt="Replace Driver" /></p>
+<ul>
+<li>Чекаємо завершення процесу. Якщо Windows запропонує перезавантаження, відкладаємо його.</li>
+<li>Фізично від'єднуємо кабель від контролера і знову під'єднуємо до ПК.</li>
+<li>Заходимо на <a href="https://driftguard.app/">https://driftguard.app/</a> та вибираємо вкладку <strong>XBOX</strong>.</li>
+<li>Натискаємо <strong>Click here to connect → Controller → Під'єднатися</strong>.</li>
+<li>Калібруємо все, що потрібно.</li>
+</ul>
+<p><img src="screenshots/6.jpg" alt="Калібрування" /></p>
+<label class="check" title="Крок виконаний"><input type="checkbox" data-step="calibration" aria-label="Крок виконаний"><span class="checkmark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></span><span class="check-label" aria-hidden="true">Крок виконаний</span></label></div></div></section><section class="panel step" id="restore-driver"><h2><button class="toggle" aria-expanded="true" aria-controls="body-restore-driver">7. Видалення драйвера WinUSB<span class="status"></span><span class="chevron">⌄</span></button></h2><div class="fold" id="body-restore-driver"><div class="inner"><ul>
+<li><p>Натискаємо <code>Win + X</code> та відкриваємо <strong>Диспетчер пристроїв</strong>.</p>
+</li>
+<li><p>Розгортаємо розділ <strong>USB-пристрої</strong>.</p>
+</li>
+<li><p>Натискаємо правою кнопкою на <strong>Controller</strong> та вибираємо <strong>Видалити пристрій</strong>. Підтверджуємо видалення.</p>
+</li>
+<li><p>Фізично від’єднуємо контролер і знову під’єднуємо його до ПК, щоб Windows встановила правильні драйвери.</p>
+</li>
+</ul>
+<p><img src="screenshots/7.jpg" alt="Device Manager" /></p>
+<label class="check" title="Крок виконаний"><input type="checkbox" data-step="restore-driver" aria-label="Крок виконаний"><span class="checkmark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></span><span class="check-label" aria-hidden="true">Крок виконаний</span></label></div></div></section><section class="panel"><h2>Джерело</h2><details>
+<summary>🎬 Оригінальна відеоінструкція на YouTube (<strong>@Vizr.</strong>)</summary>
+
+<p>На основі цього відео я створив власну інструкцію зі скріншотами.</p>
+<div class="video-frame"><iframe width="560" height="315" data-src="https://www.youtube.com/embed/3zrIqglwqKY?si=_AZ4LFpCKjbuZMiB" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><p><a href="https://www.youtube.com/watch?v=3zrIqglwqKY">Переглянути відео на YouTube ↗</a></p>
+</details>
+
+</section><section class="panel firmware-note" id="firmware-note"><h2>Рекомендація щодо прошивки</h2><p>Автор відео рекомендує залишатися на прошивці <strong>5.22.16.0</strong>, оскільки вона стабільно працює з TMR-сенсорами.</p></section></article></div></main><dialog id="viewer"><button id="close" aria-label="Close">×</button><img alt=""></dialog></body></html>
